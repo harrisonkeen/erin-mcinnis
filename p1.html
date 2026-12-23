@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" class="has-pk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Erin McInnis · website concept</title>
+<meta name="description" content="Website concept for Erin McInnis, actor in Vancouver. Not her official site.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/gloock.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/photos/hero-tall-800.webp" imagesrcset="assets/photos/hero-tall-800.webp 800w, assets/photos/hero-tall-1080.webp 1080w, assets/photos/hero-tall.webp 1440w" imagesizes="100vw" media="(max-width: 900px)">
+<link rel="preload" as="image" href="assets/photos/hero.webp" imagesrcset="assets/photos/hero-1200.webp 1200w, assets/photos/hero.webp 1900w" imagesizes="62vw" media="(min-width: 901px)">
+<!-- GENERATED from clients/Erin McInnis/build/site.src.html by build/build.py: edit the src, not this file.
+     The idea: a lit doorway in the dark. Hero = door ajar. Portraits = a dark background that flips to a light one, villain to mom.
+     Strength = Erin's own handstands in a lit doorway. -->
+<script>
+(() => { const r = document.documentElement; if (!matchMedia('(pointer: coarse)').matches) { if (innerHeight < 700) r.classList.add('short'); return; } let w = 0; const full = () => { const a = screen.width || 0, b = screen.height || 0; return innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b); }; const lvh = () => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh'; r.append(i); const v = i.offsetHeight; i.remove(); return v; }; const pin = () => { w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); r.classList.toggle('short', innerHeight < 700); r.style.setProperty('--lvh', Math.max(innerHeight, lvh(), full()) + 'px'); }; pin(); requestAnimationFrame(pin); addEventListener('resize', () => { if (innerWidth !== w) pin(); }); })();
+</script>
+<style>
+  @font-face { font-family: Gloock; font-weight: 400; font-display: swap; src: url(assets/fonts/gloock.woff2) format('woff2'); }
+  @font-face { font-family: Hanken; font-weight: 400 700; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); }
+  :root { --night: #080504; --wood: #0e0806; --cream: #f6ecdd; --sand: #d9c7ae; --red: #cf2f25; --red-d: #ad2219; --olive: #4b4d24; --bark: #2b2015;
+    --serif: Gloock, Georgia, serif; --gut: clamp(20px, 5.2vw, 84px); --bar: 66px; --full: max(var(--screen, 100svh), var(--lvh, 0px)); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { overflow-x: clip; }
+  body { font: 400 17px/1.6 Hanken, system-ui, sans-serif; color: var(--cream); background: var(--night); }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -.005em; text-wrap: balance; }
+  h2 { font-size: clamp(44px, 6.2vw, 92px); }
+  section, footer { position: relative; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 26px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .2s; }
+  .btn:hover { background: var(--red-d); }
+  .btn i, .play i { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; }
+
+  /* bar */
+  .nav { position: fixed; z-index: 50; inset: 0 0 auto; height: calc(var(--bar) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--gut) 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; transition: background .35s, transform .35s; }
+  .nav.solid { background: rgba(8,5,4,.94); } .nav.away { transform: translateY(-110%); }
+  html.at-end { background: #0d0b0b; }
+  .nav .me { font: 400 24px/1 var(--serif); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .35s; }
+  .nav.solid .me { opacity: 1; pointer-events: auto; }
+  .links { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+  .links a { font-weight: 500; font-size: 16px; text-decoration: none; padding: 10px 0; background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .25s; }
+  .links a:hover, .links a[aria-current] { background-size: 100% 2px; }
+  .nav:not(.solid) .links .more { display: none; }
+  .menu-btn { display: none; font-weight: 600; min-width: 64px; height: 48px; text-align: right; }
+  .sheet { position: fixed; z-index: 45; inset: 0; background: var(--wood); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 90px var(--gut) 40px; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  .menu-open .sheet { visibility: visible; opacity: 1; }
+  .sheet a { font: 400 38px/1.35 var(--serif); text-decoration: none; }
+
+  /* hero */
+  .hero { height: var(--screen, 100svh); min-height: 520px; overflow: hidden; background: #040202; }
+  .hall { position: absolute; left: 0; bottom: 0; width: max(144vw, calc(var(--screen, 100svh) * 1.78)); max-width: none; aspect-ratio: 16 / 9; animation: door 1.7s cubic-bezier(.6,0,.2,1) both; }
+  .hall img { width: 100%; height: 100%; }
+  @keyframes door { 0% { clip-path: polygon(32.9% 0, 33% 0, 33% 100%, 32.9% 100%); } 22% { clip-path: polygon(32.4% 0, 33.6% 0, 33.6% 100%, 32.4% 100%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+  .fire { position: absolute; left: 33%; top: 48%; width: 46%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255,170,84,.34), rgba(226,120,44,.12) 48%, transparent); animation: fire 6.5s ease-in-out infinite; }
+  .fire.floor { left: 47%; top: 88%; width: 62%; aspect-ratio: 3; animation-duration: 5.2s; animation-delay: -2s; }
+  @keyframes fire { 0%, 100% { opacity: .35; } 22% { opacity: .95; } 38% { opacity: .55; } 61% { opacity: 1; } 80% { opacity: .5; } }
+  .her { position: absolute; right: 0; top: 0; height: 116%; animation: arrive 1.3s .45s cubic-bezier(.3,0,.2,1) both; }
+  .her img { height: 100%; width: auto; max-width: none; aspect-ratio: 1900 / 2363; object-fit: cover; object-position: 50% 0; }
+  @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+  .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 170px; background: linear-gradient(transparent, #040202); }
+  .who { position: absolute; left: var(--gut); bottom: clamp(40px, 9vh, 96px); bottom: calc(var(--screen, 100svh) * .1); z-index: 2; animation: arrive .7s .1s both; }
+  h1 { font-size: min(10.4vw, calc(var(--screen, 100svh) * .21)); line-height: .94; text-shadow: 0 0 40px rgba(4,2,2,.8); }
+  .who p { font-size: 18px; font-weight: 500; letter-spacing: .02em; margin: 18px 0 26px; text-shadow: 0 0 16px #040202, 0 0 4px #040202; }
+
+  /* reel + on screen share the party lights */
+  .lights { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .lights img { position: absolute; width: 100%; height: auto; max-width: none; will-change: transform; }
+  .lights .near { width: 130%; left: -15%; opacity: .6; }
+  .pad { padding: clamp(84px, 9vw, 140px) var(--gut); }
+  .inner { position: relative; max-width: 1320px; margin: auto; }
+  #reel { background: linear-gradient(#040202, var(--wood)); }
+  .screening { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(24px, 3.4vw, 52px); margin-top: 40px; align-items: stretch; }
+  .player { position: relative; width: 100%; align-self: start; aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .player .bed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .16; }
+  .player video, .player-start, .player-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .player-start { padding: 0; } .player-start img { scale: 1.13; transition: scale .6s; } .player-start:hover img { scale: 1.16; }
+  .play { position: absolute; left: 24px; bottom: 24px; } 
+  .clips { display: flex; flex-direction: column; gap: 12px; }
+  .clip { flex: 1; display: grid; grid-template-columns: 74px 1fr; gap: 16px; align-items: center; text-align: left; padding: 10px; border: 1px solid rgba(246,236,221,.2); border-radius: 2px; background: rgba(8,5,4,.82); transition: border-color .2s, background .2s; }
+  .clip:hover { border-color: var(--cream); } .clip.on { border-color: var(--red); background: #2a0f0b; }
+  .clip img { width: 74px; height: 92px; object-fit: cover; object-position: 50% 15%; }
+  .clip:first-child img { object-position: 62% 50%; }
+  .clip b { display: block; font: 400 21px/1.15 var(--serif); } .clip span span { font-size: 15px; color: var(--sand); }
+  .clip em { display: block; font-style: normal; font-weight: 600; font-size: 14px; margin-top: 4px; } .clip em::before { content: '\25B6\FE0E\00a0\00a0'; font-size: 11px; } .clip.on em { color: #ff9d90; }
+
+  #screen { background: linear-gradient(var(--wood), #050302); }
+  .films { display: grid; grid-template-columns: repeat(3, minmax(0, 350px)); justify-content: space-between; gap: 40px; margin-top: 52px; }
+  .film { position: relative; }
+  .film .poster { width: 74%; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .film .role { position: absolute; right: 0; top: 34%; width: 46%; box-shadow: 0 18px 44px rgba(0,0,0,.7); }
+  .film .role img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .film h3 { font-size: 27px; line-height: 1.12; margin-top: 24px; } .film p { color: var(--sand); margin-top: 8px; } .film p b { color: var(--cream); font-weight: 600; }
+  .stills { display: flex; gap: 14px; margin-top: clamp(64px, 7vw, 100px); }
+  .stills a { flex: var(--r) 1 0; min-width: 0; overflow: hidden; } .stills img { width: 100%; aspect-ratio: var(--r); object-fit: cover; transition: scale .7s; } .stills a:hover img, .set a:hover img { scale: 1.03; }
+
+  /* portraits: one pinned backdrop behind both sets, dark panelling that fades to a light room as you scroll */
+  .scene { position: sticky; top: 0; height: var(--full); overflow: hidden; background: #040202; }
+  .scene > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .room { opacity: 0; }
+  .acts::before { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(#050302, transparent); }   /* the wall comes up out of the section above */
+  .act { position: relative; }
+  .acts { position: relative; margin-top: calc(var(--full) * -1); }
+  .gap { height: calc(var(--full) * .45); }
+  .act { padding: clamp(84px, 9vw, 140px) var(--gut) 60px; } .act.home { color: var(--bark); padding-top: 40px; padding-bottom: clamp(200px, 20vw, 300px); }
+  .act:first-child h2, .act:first-child h3 { text-shadow: 0 0 14px #040202, 0 0 4px #040202; }
+  .act h3 { font-size: clamp(32px, 3.9vw, 58px); } .act h2 + h3 { margin-top: 14px; color: var(--sand); font-size: clamp(27px, 3vw, 44px); }
+  .set { display: grid; grid-template-columns: 1.22fr .9fr 1.08fr .8fr; gap: clamp(14px, 1.7vw, 26px); align-items: end; margin-top: 48px; }
+  .home .set { grid-template-columns: .84fr 1.16fr .92fr 1.08fr; }
+  .set a { display: block; overflow: hidden; box-shadow: 0 22px 60px rgba(0,0,0,.5); } .home .set a { box-shadow: 0 20px 50px rgba(70,48,20,.28); }
+  .set img { width: 100%; transition: scale .7s; }
+  .set figure { min-width: 0; position: relative; }
+  .foot-fade { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 16vw, 240px); background: linear-gradient(rgba(5,3,2,0), rgba(48,33,18,.5) 45%, #050302); }
+
+  /* strength */
+  #strength { background: #050302; overflow: hidden; }
+  .str { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 40px clamp(32px, 5vw, 80px); align-items: start; } .str > div:first-child { padding-top: clamp(40px, 5.6vw, 84px); }   /* heading starts level with the top of the lit doorway */
+  .doorway { position: relative; } .doorway video, .doorway img { width: 100%; aspect-ratio: 720 / 1060; object-fit: cover; }
+  .doorway::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #050302, transparent 14%, transparent 86%, #050302), linear-gradient(#050302, transparent 9%, transparent 82%, #050302); }
+  .str p { max-width: 33em; margin-top: 24px; color: #eadcc7; font-size: 18px; }
+  .skills { list-style: none; padding: 0; margin-top: 30px; } .skills li { font: 400 clamp(23px, 2.2vw, 31px)/1.25 var(--serif); padding: 11px 0; border-bottom: 1px solid rgba(246,236,221,.16); }
+  .moves { display: grid; grid-template-columns: .98fr 1.18fr .84fr 1.1fr; gap: clamp(14px, 1.7vw, 26px); align-items: end; margin-top: 44px; }
+
+  /* credits */
+  #credits { background: #050302; } .panel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+  #credits::before, #credits::after { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 200px; background: linear-gradient(#050302, transparent); } #credits::after { inset: auto 0 0; background: linear-gradient(transparent, #050302); }
+  #credits .inner { z-index: 2; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(36px, 6vw, 96px); margin-top: 44px; }
+  .col { display: flex; flex-direction: column; justify-content: space-between; } .col h3 { font-size: 28px; padding: 14px 0 10px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 13px 0; border-top: 1px solid rgba(246,236,221,.18); } .row b { font-weight: 600; font-size: 18px; } .row span { color: var(--sand); } .row i { font-style: normal; color: var(--sand); grid-row: 1; grid-column: 2; }
+
+  /* follow */
+  #follow { background: #050302; } .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.7vw, 26px); margin-top: 44px; }
+  .soc { position: relative; display: block; text-decoration: none; height: 430px; overflow: hidden; background: #000; }
+  .soc .pics { position: absolute; inset: 0; display: flex; } .soc .pics img { flex: 1; min-width: 0; width: 0; height: 100%; object-fit: cover; object-position: 50% 20%; transition: scale .7s; } .soc:hover .pics img { scale: 1.04; }
+  .soc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(5,3,2,.94) 66%); }
+  .soc > span:last-child { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; } .soc b { display: block; font: 400 30px/1.1 var(--serif); } .soc small { display: block; font-size: 16px; color: #eadcc7; margin: 6px 0 14px; } .soc em { font-style: normal; font-weight: 600; border-bottom: 2px solid var(--red); padding-bottom: 3px; }
+
+  /* contact */
+  #contact { height: var(--full); min-height: 560px; overflow: hidden; background: #131214; }
+  #contact .bed { position: absolute; inset: 0; background: radial-gradient(100% 110% at 60% 42%, #3d3d41, #333337 46%, #0d0b0b 96%); }
+  #contact::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 160px; background: linear-gradient(#050302, transparent); }
+  #contact .ph { position: absolute; right: -3vw; bottom: 0; height: 92%; } #contact .ph img { height: 100%; width: auto; max-width: none; aspect-ratio: 1860 / 1798; }
+  .bk-stack { position: absolute; z-index: 2; left: var(--gut); bottom: 34px; display: flex; flex-direction: column; gap: clamp(28px, 7vh, 70px); max-width: 36vw; }
+  #contact h2 { font-size: clamp(44px, 5.4vw, 84px); } dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; margin-top: 30px; font-size: 18px; } dt { color: var(--sand); } dd { margin: 0; } dd a { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .colophon { font-size: 13px; line-height: 1.6; color: #e4d7c4; }
+
+  .lb { position: fixed; z-index: 10001; inset: 0; background: rgba(5,3,2,.96); display: grid; place-items: center; } .lb[hidden] { display: none; } .lb img { max-width: 92vw; max-height: 90vh; max-height: 90dvh; object-fit: contain; }
+  .lb button { position: absolute; width: 56px; height: 56px; font-size: 38px; line-height: 1; } .lb-x { top: 10px; right: 10px; } .lb-p { left: 6px; top: 50%; } .lb-n { right: 6px; top: 50%; }
+
+  html.short .str p { margin-top: 16px; }
+  @media (max-width: 1100px) { .screening { grid-template-columns: 1fr; } .clips { flex-direction: row; } }
+  @media (max-width: 900px) {
+    .links { display: none; } .menu-btn { display: block; }
+    .hall { width: calc(var(--screen, 100svh) * 1.78); left: calc(var(--screen, 100svh) * -.42); }
+    .her { right: 0; left: 0; top: 28px; height: calc(var(--screen, 100svh) * .82); } .her img { width: 100%; } .her { -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+    .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(transparent, rgba(4,2,2,.72) 46%, rgba(4,2,2,.9)); }
+    .who { bottom: calc(var(--screen, 100svh) * .045); } h1 { font-size: min(19.5vw, calc(var(--screen, 100svh) * .125)); } .who p { margin: 10px 0 16px; font-size: 17px; }
+    .has-pk .who { bottom: max(72px, calc(var(--screen, 100svh) * .045)); } .has-pk .bk-stack { padding-bottom: 48px; }
+    .lights img { width: 220%; left: -60%; } .lights .near { width: 260%; left: -80%; }
+    .films { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 56px; }
+    .stills { flex-wrap: wrap; } .stills a { flex: 0 0 calc(50% - 7px); } .stills img { aspect-ratio: 3 / 4 !important; } .stills a.wide { flex-basis: 100%; } .stills a.wide img { aspect-ratio: 1077 / 911 !important; }
+    .set, .home .set, .moves { grid-template-columns: 1fr 1fr; } .set img, .moves img { aspect-ratio: 2 / 3; object-fit: cover; }
+    .str { grid-template-columns: 1fr; } .str > div:first-child { padding-top: 0; } .doorway { order: -1; margin: 0 -10px; }
+    .cols, .cards { grid-template-columns: 1fr; } .soc { height: 340px; }
+    #contact .bed { background: url(assets/bg/studio.webp) 50% 50% / cover; }
+    #contact { display: flex; flex-direction: column; padding: max(112px, 13%) 0 30px; }
+    #contact .ph { position: relative; flex: 1 1 0; min-height: 0; height: auto; margin-bottom: -26px; } #contact .ph img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 60% 6%; -webkit-mask: linear-gradient(transparent, #000 9%, #000 74%, transparent); mask: linear-gradient(transparent, #000 9%, #000 74%, transparent); }
+    .bk-stack { position: relative; left: 0; bottom: 0; padding-left: var(--gut); padding-right: var(--gut); max-width: none; gap: 14px; } #contact h2 { font-size: min(10.2vw, 60px); white-space: nowrap; } dl { font-size: 17px; gap: 6px 20px; margin-top: 16px; text-shadow: 0 0 12px #0d0b0b; }
+    #contact::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgba(13,11,11,.8) 40%, #0d0b0b); }
+    .colophon { font-size: 12.5px; }
+  }
+  @media (max-width: 700px) { .clips { flex-direction: column; } .clip { min-height: 112px; } .player.tall { aspect-ratio: 4 / 5; } .btn { min-height: 48px; } }
+  @media (max-width: 500px) { html.short #contact .ph img { left: 20%; width: 80%; -webkit-mask: linear-gradient(90deg, transparent, #000 20%), linear-gradient(transparent, #000 9%, #000 74%, transparent); mask: linear-gradient(90deg, transparent, #000 20%), linear-gradient(transparent, #000 9%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+  @media (max-width: 350px) { #contact .ph { margin-bottom: 2px; } .colophon { font-size: 11.5px; } dl { font-size: 15.5px; gap: 5px 14px; } html.short #contact .ph img { left: 36%; width: 64%; -webkit-mask: linear-gradient(90deg, transparent, #000 30%), linear-gradient(transparent, #000 9%, #000 74%, transparent); mask: linear-gradient(90deg, transparent, #000 30%), linear-gradient(transparent, #000 9%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+  @media (pointer: coarse) { dd a, .colophon a { display: inline-block; padding: 11px 0; margin: -8px 0; } .nav .me { padding: 12px 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .fire { opacity: .7; } }
+</style>
+</head>
+<body>
+<header class="nav"><a class="me" href="#top">Erin McInnis</a>
+  <nav class="links" aria-label="Sections"><a href="#reel">Reel</a><a class="more" href="#screen">On screen</a><a href="#portraits">Portraits</a><a class="more" href="#strength">Strength</a><a class="more" href="#credits">Credits</a><a href="#contact">Contact</a></nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div class="sheet" id="menu"><a href="#reel">Reel</a><a href="#screen">On screen</a><a href="#portraits">Portraits</a><a href="#strength">Strength</a><a href="#credits">Credits</a><a href="#follow">Follow</a><a href="#contact">Contact</a></div>
+<main>
+<section class="hero" id="top">
+  <div class="hall"><img src="assets/bg/ajar.webp" srcset="assets/bg/ajar-1344.webp 1344w, assets/bg/ajar.webp 1920w" sizes="144vw" width="1920" height="1080" alt=""><span class="fire"></span><span class="fire floor"></span></div>
+  <picture class="her"><source media="(max-width: 900px)" srcset="assets/photos/hero-tall-800.webp 800w, assets/photos/hero-tall-1080.webp 1080w, assets/photos/hero-tall.webp 1440w" sizes="100vw"><img src="assets/photos/hero.webp" srcset="assets/photos/hero-1200.webp 1200w, assets/photos/hero.webp 1900w" sizes="62vw" width="1900" height="2363" data-face="0.352,0.12,0.781,0.51" data-face-phone="0.23,0.12,0.74,0.51" fetchpriority="high" alt="Erin McInnis in a red halter top"></picture>
+  <div class="who"><h1>Erin<br>McInnis</h1><p>Actor in Vancouver</p><a class="btn" href="#reel" data-start><i></i>Watch reel</a></div>
+</section>
+
+<section class="pad" id="reel"><div class="lights"><img src="assets/bg/bokeh.webp" data-speed=".08" alt="" loading="lazy" width="1344" height="756"></div>
+  <div class="inner"><h2>Reel</h2>
+    <div class="screening"><div class="player"></div>
+      <div class="clips">
+        <button class="clip" data-play="assets/video/reel.mp4" data-poster="assets/video/reel.webp" data-title="the demo reel"><img src="assets/video/reel-400.webp" width="74" height="92" alt=""><span><b>Demo reel</b><span>3:27</span><em>Play</em></span></button>
+        <button class="clip" data-tall data-play="assets/video/undress.mp4" data-poster="assets/video/undress.webp" data-title="Undress a Billionaire"><img src="assets/video/undress-200.webp" width="74" height="92" loading="lazy" alt=""><span><b>Undress a Billionaire</b><span>Donna</span><em>Play</em></span></button>
+        <button class="clip" data-tall data-play="assets/video/mafia.mp4" data-poster="assets/video/mafia.webp" data-title="Flee to the Ruthless Mafia Boss"><img src="assets/video/mafia-200.webp" width="74" height="92" loading="lazy" alt=""><span><b>Flee to the Ruthless Mafia Boss</b><span>Chloe Brown</span><em>Play</em></span></button>
+      </div></div></div>
+</section>
+
+<section class="pad" id="screen"><div class="lights"><img src="assets/bg/bokeh-near.webp" class="near" data-speed=".16" alt="" loading="lazy" width="1000" height="562"><img src="assets/bg/bokeh.webp" style="top:44%" data-speed=".07" alt="" loading="lazy" width="1344" height="756"></div>
+  <div class="inner"><h2>On screen</h2>
+    <div class="films">
+      <article class="film"><img class="poster" src="assets/posters/foreigner.webp" srcset="assets/posters/foreigner-500.webp 500w, assets/posters/foreigner.webp 1000w" sizes="260px" width="1000" height="1500" loading="lazy" alt="Foreigner poster"><div class="role"><img src="assets/photos/r-foreigner.webp" srcset="assets/photos/r-foreigner-400.webp 400w, assets/photos/r-foreigner-800.webp 800w, assets/photos/r-foreigner.webp 720w" sizes="220px" width="720" height="900" loading="lazy" data-face="0.28,0.03,0.95,0.9" alt="Erin McInnis as Martha Stanford in Foreigner"></div><h3>Foreigner</h3><p><b>Martha Stanford</b><br>In theatres January 8. Silver Audience Award for Best Canadian Feature, Fantasia 2025.</p></article>
+      <article class="film"><img class="poster" src="assets/posters/mafia.webp" srcset="assets/posters/mafia-500.webp 500w, assets/posters/mafia.webp 864w" sizes="260px" width="864" height="1296" loading="lazy" alt="Flee to the Ruthless Mafia Boss poster"><div class="role"><img src="assets/photos/r-mafia.webp" srcset="assets/photos/r-mafia-400.webp 400w, assets/photos/r-mafia.webp 720w" sizes="220px" width="720" height="900" loading="lazy" data-face="0.27,0.10,0.65,0.44" alt="Erin McInnis as Chloe Brown in Flee to the Ruthless Mafia Boss"></div><h3>Flee to the Ruthless Mafia Boss</h3><p><b>Chloe Brown</b><br>DramaWave, 2026</p></article>
+      <article class="film"><img class="poster" src="assets/posters/the-one.webp" srcset="assets/posters/the-one-500.webp 500w, assets/posters/the-one.webp 533w" sizes="260px" width="533" height="800" loading="lazy" alt="The One I Was Meant to Marry poster"><div class="role"><img src="assets/photos/r-charlotte.webp" srcset="assets/photos/r-charlotte-400.webp 400w, assets/photos/r-charlotte-800.webp 800w, assets/photos/r-charlotte.webp 902w" sizes="220px" width="902" height="1128" loading="lazy" data-face="0.31,0.10,0.78,0.53" alt="Erin McInnis as Charlotte in The One I Was Meant to Marry"></div><h3>The One I Was Meant to Marry</h3><p><b>Charlotte</b><br>DramaBox, 2026</p></article>
+    </div>
+    <div class="stills"><a class="" style="--r:0.6279" href="assets/photos/s-undress.webp" data-lb="stills"><img src="assets/photos/s-undress.webp" srcset="assets/photos/s-undress-400.webp 400w, assets/photos/s-undress-800.webp 800w, assets/photos/s-undress.webp 874w" sizes="(max-width: 900px) 46vw, 30vw" width="874" height="1392" loading="lazy" data-face="0.26,0.02,0.77,0.38" alt="Erin McInnis as Donna in Undress a Billionaire"></a><a class="" style="--r:0.7500" href="assets/photos/s-fur.webp" data-lb="stills"><img src="assets/photos/s-fur.webp" srcset="assets/photos/s-fur-400.webp 400w, assets/photos/s-fur-800.webp 800w, assets/photos/s-fur-1200.webp 1200w, assets/photos/s-fur.webp 1440w" sizes="(max-width: 900px) 46vw, 30vw" width="1440" height="1920" loading="lazy" data-face="0.29,0.22,0.56,0.45" alt="Erin McInnis on screen in a gold fur coat"></a><a class="" style="--r:0.6277" href="assets/photos/s-delta.webp" data-lb="stills"><img src="assets/photos/s-delta.webp" srcset="assets/photos/s-delta-400.webp 400w, assets/photos/s-delta.webp 720w" sizes="(max-width: 900px) 46vw, 30vw" width="720" height="1147" loading="lazy" data-face="0.34,0.05,0.84,0.41" alt="Erin McInnis in The Delta Force Queen Returns"></a><a class="" style="--r:0.6275" href="assets/photos/s-sequin.webp" data-lb="stills"><img src="assets/photos/s-sequin.webp" srcset="assets/photos/s-sequin-400.webp 400w, assets/photos/s-sequin.webp 800w" sizes="(max-width: 900px) 46vw, 30vw" width="800" height="1275" loading="lazy" data-face="0.11,0.12,0.53,0.42" alt="Erin McInnis on screen in a black sequin jacket"></a><a class="wide" style="--r:1.1822" href="assets/photos/s-onset.webp" data-lb="stills"><img src="assets/photos/s-onset.webp" srcset="assets/photos/s-onset-400.webp 400w, assets/photos/s-onset-800.webp 800w, assets/photos/s-onset.webp 1077w" sizes="(max-width: 900px) 46vw, 30vw" width="1077" height="911" loading="lazy" data-face="0.58,0.20,0.67,0.32" alt="Erin McInnis on set in a red dress, seen past the camera"></a></div>
+  </div>
+</section>
+
+<section id="portraits">
+  <div class="scene" aria-hidden="true"><img src="assets/bg/wall.webp" alt="" width="1408" height="792"><img class="room" src="assets/bg/room.webp" alt="" width="1344" height="756"></div>
+  <div class="acts">
+    <div class="act"><div class="inner"><h2>Portraits</h2><h3>The <span style="white-space:nowrap">mother-in-law</span> you dread</h3>
+      <div class="set"><a href="assets/photos/new-dark.webp" data-lb="portraits"><img src="assets/photos/new-dark.webp" srcset="assets/photos/new-dark-400.webp 400w, assets/photos/new-dark-800.webp 800w, assets/photos/new-dark-1200.webp 1200w, assets/photos/new-dark.webp 1320w" sizes="(max-width: 900px) 46vw, 30vw" width="1320" height="1840" loading="lazy" data-face="0.08,0.06,0.62,0.50" alt="Erin McInnis, new headshot in a black top on black"></a><a href="assets/photos/white-shirt.webp" data-lb="portraits"><img src="assets/photos/white-shirt.webp" srcset="assets/photos/white-shirt-400.webp 400w, assets/photos/white-shirt-800.webp 800w, assets/photos/white-shirt.webp 1000w" sizes="(max-width: 900px) 46vw, 30vw" width="1000" height="1500" loading="lazy" data-face="0.25,0.10,0.67,0.42" alt="Erin McInnis in a white shirt, arms folded"></a><a href="assets/photos/new-window.webp" data-lb="portraits"><img src="assets/photos/new-window.webp" srcset="assets/photos/new-window-400.webp 400w, assets/photos/new-window-800.webp 800w, assets/photos/new-window-1200.webp 1200w, assets/photos/new-window.webp 1204w" sizes="(max-width: 900px) 46vw, 30vw" width="1204" height="1762" loading="lazy" data-face="0.34,0.09,0.72,0.39" alt="Erin McInnis, new headshot leaning in a window frame"></a><a href="assets/photos/blazer.webp" data-lb="portraits"><img src="assets/photos/blazer.webp" srcset="assets/photos/blazer-400.webp 400w, assets/photos/blazer-800.webp 800w, assets/photos/blazer.webp 1200w" sizes="(max-width: 900px) 46vw, 30vw" width="1200" height="1800" loading="lazy" data-face="0.30,0.04,0.79,0.41" alt="Erin McInnis in a cobalt blazer"></a></div></div></div>
+    <div class="gap" aria-hidden="true"></div>
+    <div class="act home"><div class="inner"><h3>The mom you come home to</h3>
+      <div class="set"><a href="assets/photos/denim.webp" data-lb="portraits"><img src="assets/photos/denim.webp" srcset="assets/photos/denim-400.webp 400w, assets/photos/denim-800.webp 800w, assets/photos/denim.webp 1200w" sizes="(max-width: 900px) 46vw, 30vw" width="1200" height="1800" loading="lazy" data-face="0.26,0.06,0.78,0.45" alt="Erin McInnis smiling in a denim jacket"></a><a href="assets/photos/new-warm.webp" data-lb="portraits"><img src="assets/photos/new-warm.webp" srcset="assets/photos/new-warm-400.webp 400w, assets/photos/new-warm-800.webp 800w, assets/photos/new-warm-1200.webp 1200w, assets/photos/new-warm.webp 1320w" sizes="(max-width: 900px) 46vw, 30vw" width="1320" height="1816" loading="lazy" data-face="0.08,0.06,0.56,0.45" alt="Erin McInnis, new headshot smiling in an olive sweater"></a><a href="assets/photos/pink.webp" data-lb="portraits"><img src="assets/photos/pink.webp" srcset="assets/photos/pink-400.webp 400w, assets/photos/pink-800.webp 800w, assets/photos/pink.webp 1200w" sizes="(max-width: 900px) 46vw, 30vw" width="1200" height="1800" loading="lazy" data-face="0.30,0.05,0.66,0.33" alt="Erin McInnis in a pale pink top"></a><a href="assets/photos/cream-knit.webp" data-lb="portraits"><img src="assets/photos/cream-knit.webp" srcset="assets/photos/cream-knit-400.webp 400w, assets/photos/cream-knit-800.webp 800w, assets/photos/cream-knit.webp 1200w" sizes="(max-width: 900px) 46vw, 30vw" width="1200" height="1800" loading="lazy" data-face="0.35,0.05,0.74,0.34" alt="Erin McInnis smiling in a cream sweater"></a></div></div></div>
+    <div class="foot-fade"></div>
+  </div>
+</section>
+
+<section class="pad" id="strength"><div class="inner">
+  <div class="str"><div><h2>Strength &amp; movement</h2><p>Erin studied ballet and gymnastics as a child and has taught yoga since 2004. She brings that strength, balance and agility to stunt and movement work.</p>
+    <ul class="skills"><li>Handstands and inversions</li><li>Pole</li><li>Power, vinyasa and hot yoga</li><li>Fitness and weight training</li></ul></div>
+    <div class="doorway"><video src="assets/video/doorway.mp4" poster="assets/photos/doorway.webp" muted loop playsinline preload="none" width="720" height="1060" aria-label="Erin McInnis moving through handstands in a lit doorway"></video></div></div>
+  <div class="moves set"><a href="assets/photos/white-tank.webp" data-lb="portraits"><img src="assets/photos/white-tank.webp" srcset="assets/photos/white-tank-400.webp 400w, assets/photos/white-tank-800.webp 800w, assets/photos/white-tank-1200.webp 1200w, assets/photos/white-tank.webp 1333w" sizes="(max-width: 900px) 46vw, 30vw" width="1333" height="2000" loading="lazy" data-face="0.34,0.06,0.70,0.32" alt="Erin McInnis in a white tank top and jeans"></a><a href="assets/photos/forest.webp" data-lb="portraits"><img src="assets/photos/forest.webp" srcset="assets/photos/forest-400.webp 400w, assets/photos/forest-800.webp 800w, assets/photos/forest-1200.webp 1200w, assets/photos/forest.webp 1440w" sizes="(max-width: 900px) 46vw, 30vw" width="1440" height="1920" loading="lazy" data-face="0.58,0.24,0.68,0.33" alt="Erin McInnis in training clothes in a forest"></a><a href="assets/photos/ocean.webp" data-lb="portraits"><img src="assets/photos/ocean.webp" srcset="assets/photos/ocean-400.webp 400w, assets/photos/ocean.webp 596w" sizes="(max-width: 900px) 46vw, 30vw" width="596" height="1076" loading="lazy" alt="Erin McInnis balancing on one leg above the ocean"></a><a href="assets/photos/studio.webp" data-lb="portraits"><img src="assets/photos/studio.webp" srcset="assets/photos/studio-400.webp 400w, assets/photos/studio-800.webp 800w, assets/photos/studio.webp 890w" sizes="(max-width: 900px) 46vw, 30vw" width="890" height="1440" loading="lazy" data-face="0.39,0.16,0.48,0.22" alt="Erin McInnis reaching up in a dance studio"></a></div>
+</div></section>
+
+<section class="pad" id="credits"><img class="panel" src="assets/bg/panel.webp" alt="" loading="lazy" width="864" height="640"><div class="inner"><h2>Credits</h2><div class="cols"><div class="col"><h3>Film</h3><div class="row"><b>Foreigner</b><i>2025</i><span>Martha Stanford</span></div><div class="row"><b>Tripping Through the Holidays (short)</b><i>2025</i><span>Edna</span></div><h3>Series</h3><div class="row"><b>I Fell for My Ex-Biker's Trap</b><i>2026</i></div><div class="row"><b>Flee to the Ruthless Mafia Boss</b><i>2026</i><span>Chloe Brown</span></div><div class="row"><b>The One I Was Meant to Marry</b><i>2026</i><span>Charlotte</span></div><div class="row"><b>Too Late, My Billionaire Parents</b><i>2026</i><span>Margaret</span></div></div><div class="col"><div class="row"><b>The Delta Force Queen Returns</b><i>2026</i></div><div class="row"><b>Undress a Billionaire</b><i>2025</i><span>Donna</span></div><div class="row"><b>Destined to Rise: The Day I Fought for Love</b><i>2025</i><span>Hannah</span></div><div class="row"><b>Nanny and Billionaire: My 50-Year-Old Romance</b><i>2025</i><span>Mrs. Morgan</span></div><div class="row"><b>Dumped by Son, Spoiled by Grandson</b><i>2025</i><span>Helen Reed</span></div><div class="row"><b>From One Night to Mrs. Billionaire</b><i>2025</i><span>Lucius's Mother</span></div><div class="row"><b>Crashing Into My Magnate Ex</b><i>2025</i><span>Mrs. Wilson</span></div></div></div></div></section>
+
+<section class="pad" id="follow"><div class="inner"><h2>Follow</h2><div class="cards">
+  <a class="soc" href="https://www.instagram.com/elmyoga/" target="_blank" rel="noopener"><span class="pics"><img src="assets/photos/ig-2.webp" srcset="assets/photos/ig-2-400.webp 400w, assets/photos/ig-2.webp 800w" sizes="240px" width="800" height="1067" loading="lazy" alt=""><img src="assets/photos/ig-3.webp" srcset="assets/photos/ig-3-400.webp 400w, assets/photos/ig-3.webp 560w" sizes="240px" width="560" height="1000" loading="lazy" alt=""><img src="assets/photos/ig-1.webp" srcset="assets/photos/ig-1-400.webp 400w, assets/photos/ig-1.webp 800w" sizes="240px" width="800" height="1067" loading="lazy" alt=""></span><span><b>@elmyoga</b><small>Instagram</small><em>Follow</em></span></a>
+  <a class="soc" href="https://www.imdb.com/name/nm17264526/" target="_blank" rel="noopener"><span class="pics"><img src="assets/posters/one-night.webp" srcset="assets/posters/one-night-300.webp 300w, assets/posters/one-night.webp 600w" sizes="240px" width="600" height="800" loading="lazy" alt=""><img src="assets/posters/grandson.webp" srcset="assets/posters/grandson-300.webp 300w, assets/posters/grandson.webp 600w" sizes="240px" width="600" height="779" loading="lazy" alt=""><img src="assets/posters/biker.webp" srcset="assets/posters/biker-300.webp 300w, assets/posters/biker.webp 600w" sizes="240px" width="600" height="800" loading="lazy" alt=""></span><span><b>IMDb</b><small>Credits, reel and photos</small><em>View credits</em></span></a>
+  <a class="soc" href="https://www.elmyoga.ca/" target="_blank" rel="noopener"><span class="pics"><img src="assets/photos/alive.webp" srcset="assets/photos/alive-400.webp 400w, assets/photos/alive-800.webp 800w, assets/photos/alive-1200.webp 1200w, assets/photos/alive.webp 1546w" sizes="240px" width="1546" height="1932" loading="lazy" alt=""></span><span><b>ELM Yoga &amp; Retreats</b><small>On the cover of alive, May 2023</small><em>Visit the studio</em></span></a>
+</div></div></section>
+</main>
+<footer id="contact"><div class="bed"></div><picture class="ph"><source media="(max-width: 900px)" srcset="assets/photos/blue-lace-400.webp 400w, assets/photos/blue-lace-800.webp 800w, assets/photos/blue-lace-1200.webp 1200w, assets/photos/blue-lace.webp 1440w" sizes="100vw"><img src="assets/photos/contact.webp" srcset="assets/photos/contact-1200.webp 1200w, assets/photos/contact.webp 1860w" sizes="70vw" width="1860" height="1798" loading="lazy" data-face="0.279,0.06,0.604,0.44" data-face-phone="0.36,0.06,0.78,0.44" alt="Erin McInnis in a cobalt lace dress"></picture>
+  <div class="bk-stack"><div class="bk"><h2>Casting &amp; bookings</h2><dl><dt>Agent</dt><dd>Christopher Bennett<br>Hectiq Artists Management</dd><dt>Phone</dt><dd><a data-tel="604-785-1100" href="#contact">Phone</a></dd><dt>Email</dt><dd><a data-mail="christopher|hectiqartists.com" href="#contact">Email</a></dd></dl></div>
+  <p class="colophon">&copy; 2026 Erin McInnis. New headshots by Karolina Turek (proofs, finals to come).<br><span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a>. Not Erin's official site.</span></p></div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body></html>
